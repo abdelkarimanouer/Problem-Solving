@@ -1,11 +1,12 @@
 class Solution:
     def subtractProductAndSum(self, n: int) -> int:
-        n_str = str(n)
-        n_ls = list(n_str)
-        mul = 1
         add = 0
-        for n in n_ls:
-            mul *= int(n)
-            add += int(n)
+        mul = 1
+    
+        while n > 0:
+            d = n % 10
+            add += d
+            mul *= d
+            n = n // 10
 
         return mul - add
